@@ -1,0 +1,53 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Light palette from design tokens
+val LightPrimary = Color(0xFF0E6BA8)
+val LightOnPrimary = Color(0xFFFFFFFF)
+val LightPrimaryContainer = Color(0xFFE8F1FF)
+val LightOnPrimaryContainer = Color(0xFF001D33)
+val LightBackground = Color(0xFFF8F9FB)
+val LightOnBackground = Color(0xFF1A1D21)
+val LightSurface = Color(0xFFFFFFFF)
+val LightOnSurface = Color(0xFF1A1D21)
+val LightSurfaceVariant = Color(0xFFEEF1F5)
+val LightOnSurfaceVariant = Color(0xFF5E6772)
+val LightOutline = Color(0xFFE4E8EE)
+val LightError = Color(0xFFD9383A)
+val LightOnError = Color(0xFFFFFFFF)
+val LightErrorContainer = Color(0xFFFEF2F2)
+val LightOnErrorContainer = Color(0xFF93000A)
+val LightSuccess = Color(0xFF1F8A5B)
+val LightOnSuccess = Color(0xFFFFFFFF)
+val LightSuccessContainer = Color(0xFFECFDF5)
+val LightOnSuccessContainer = Color(0xFF065F46)
+
+// Dark palette from design tokens
+val DarkPrimary = Color(0xFF64B5F6)
+val DarkOnPrimary = Color(0xFF003354)
+val DarkPrimaryContainer = Color(0xFF004A78)
+val DarkOnPrimaryContainer = Color(0xFFCFE5FF)
+val DarkBackground = Color(0xFF0F1419)
+val DarkOnBackground = Color(0xFFF0F2F5)
+val DarkSurface = Color(0xFF1A2129)
+val DarkOnSurface = Color(0xFFF0F2F5)
+val DarkSurfaceVariant = Color(0xFF252E38)
+val DarkOnSurfaceVariant = Color(0xFF9AA5B1)
+val DarkOutline = Color(0xFF2A3139)
+val DarkError = Color(0xFFFF6B6B)
+val DarkOnError = Color(0xFF410002)
+val DarkErrorContainer = Color(0xFF2D1B1B)
+val DarkOnErrorContainer = Color(0xFFFFB4AB)
+val DarkSuccess = Color(0xFF4CD495)
+val DarkOnSuccess = Color(0xFF003822)
+val DarkSuccessContainer = Color(0xFF0F291E)
+val DarkOnSuccessContainer = Color(0xFFA7F3D0)
+
+// Category accent colors
+val CatWork = Color(0xFF2563EB)
+val CatStudy = Color(0xFF7C3AED)
+val CatPersonal = Color(0xFF059669)
+val CatHealth = Color(0xFFEA580C)
+val CatMeeting = Color(0xFF0284C7)
+val CatUrgent = Color(0xFFDC2626)

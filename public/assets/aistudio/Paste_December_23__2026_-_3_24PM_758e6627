@@ -1,0 +1,1660 @@
+<!-- ۲ و ۳. ثبت هوشمند و هشدار تداخل -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت هوشمند و هشدار تداخل — تقویم هوشمند</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-work': '#2563EB',
+        'cat-study': '#7C3AED',
+        'cat-personal': '#059669',
+        'cat-health': '#EA580C',
+        'cat-urgent': '#DC2626',
+        'light-primary': '#0E6BA8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F1FF',
+        'light-on-primary-container': '#001D33',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1A1D21',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1D21',
+        'light-surface-variant': '#EEF1F5',
+        'light-on-surface-variant': '#5E6772',
+        'light-outline': '#E4E8EE',
+        'light-error': '#D9383A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#93000A',
+        'light-success': '#1F8A5B',
+        'light-on-success': '#0C0C0C',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'dark-primary': '#64B5F6',
+        'dark-on-primary': '#003354',
+        'dark-primary-container': '#004A78',
+        'dark-on-primary-container': '#CFE5FF',
+        'dark-background': '#0F1419',
+        'dark-on-background': '#F0F2F5',
+        'dark-surface': '#1A2129',
+        'dark-on-surface': '#F0F2F5',
+        'dark-surface-variant': '#252E38',
+        'dark-on-surface-variant': '#9AA5B1',
+        'dark-outline': '#2A3139',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#2D1B1B',
+        'dark-on-error-container': '#FFB4AB',
+        'dark-success': '#4CD495',
+        'dark-on-success': '#003822',
+        'dark-success-container': '#0F291E',
+        'dark-on-success-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'gutter-md': '16px',
+        'page-margin': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface-variant dark:bg-dark-background relative justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- پیش‌زمینه محوشده صفحه خانه -->
+    <div class="px-page-margin pt-gutter-lg pb-gutter-md opacity-40 pointer-events-none select-none flex flex-col gap-card-gap" aria-hidden="true">
+      <div class="flex items-center justify-between">
+        <span class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface">چهارشنبه، ۳ دی</span>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">۳ رویداد</span>
+      </div>
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md">
+        <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">جلسه هم‌اندیشی طراحی محصول</span>
+      </div>
+    </div>
+
+    <!-- پنل ثبت هوشمند (NLP Bottom Sheet) -->
+    <main role="dialog" aria-label="ثبت هوشمند رویداد" class="bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline rounded-t-xl px-page-margin pt-card-gap pb-gutter-lg flex flex-col gap-gutter-md z-20">
+      <!-- دستگیره بالای باتم‌شیت -->
+      <div class="flex justify-center">
+        <span class="w-10 h-1 rounded-full bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
+      </div>
+
+      <!-- هدر باتم‌شیت -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[22px]" aria-hidden="true">auto_awesome</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">ثبت هوشمند رویداد</h1>
+        </div>
+        <a href="../home-dashboard/HomeDashboard.html" aria-label="بستن پنل" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </a>
+      </div>
+
+      <!-- مرحله ۱: کادر متنی چندخطی ورودی زبان طبیعی -->
+      <div class="flex flex-col gap-gutter-sm">
+        <label for="nlp-textarea" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">رویداد خود را به زبان ساده بنویسید</label>
+        <textarea id="nlp-textarea" rows="2" class="w-full px-gutter-md py-card-gap rounded-md bg-light-surface-variant dark:bg-dark-surface-variant border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-light-primary focus:ring-0 resize-none">فردا ساعت ۵ عصر با آقای رضایی به مدت یک ساعت و نیم در دفتر مرکزی</textarea>
+
+        <!-- ردیف افقی قالب‌های آماده (Templates) -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">قالب‌ها:</span>
+          <button type="button" data-template="امروز ساعت ۱۸ باشگاه ورزشی به مدت ۱ ساعت" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="tpl-chip shrink-0 inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span data-design-text-token="label-md">باشگاه</span>
+          </button>
+          <button type="button" data-template="شنبه ساعت ۱۰ صبح جلسه هفتگی تیم در دفتر مرکزی" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="tpl-chip shrink-0 inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span data-design-text-token="label-md">جلسه هفتگی</span>
+          </button>
+          <button type="button" data-template="امشب ساعت ۲۱ مطالعه کتاب به مدت ۴۵ دقیقه" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="tpl-chip shrink-0 inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span data-design-text-token="label-md">مطالعه</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- مرحله ۲: پیش‌نمایش ساختاریافته با برچسب‌های قابل ویرایش -->
+      <section aria-label="پیش‌نمایش ساختاریافته" class="bg-light-background dark:bg-dark-background border border-light-outline dark:border-dark-outline rounded-lg p-card-gap flex flex-col gap-card-gap">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">اطلاعات استخراج‌شده (برای ویرایش لمس کنید)</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">تحلیل خودکار</span>
+        </div>
+
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md">پنج‌شنبه ۴ دی</span>
+          </button>
+
+          <button id="time-chip" type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">schedule</span>
+            <span id="time-chip-text" data-design-text-token="label-md">۱۷:۰۰ تا ۱۸:۳۰ (۹۰ دقیقه)</span>
+          </button>
+
+          <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md">دفتر مرکزی</span>
+          </button>
+
+          <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span class="w-2.5 h-2.5 rounded-full bg-cat-work" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">دسته: کاری</span>
+          </button>
+
+          <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">repeat</span>
+            <span data-design-text-token="label-md">بدون تکرار</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- صفحه ۳: هشدار تداخل زمانی (Conflict Alert Banner) -->
+      <section id="conflict-banner" aria-live="polite" class="bg-light-error-container dark:bg-dark-error-container border border-light-error dark:border-dark-error rounded-lg p-card-gap flex flex-col gap-card-gap">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-on-error-container dark:text-dark-on-error-container text-[20px] shrink-0" aria-hidden="true">warning</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-error-container dark:text-dark-on-error-container">
+            این زمان با رویداد «جلسه فروش - ۱۷:۳۰ تا ۱۹:۰۰» هم‌پوشانی دارد.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-error-container dark:text-dark-on-error-container">پیشنهاد زمان آزاد:</span>
+          <button type="button" data-slot="۱۵:۳۰ تا ۱۷:۰۰ (۹۰ دقیقه)" class="slot-suggestion px-card-gap py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-error dark:border-dark-error text-light-on-surface dark:text-dark-on-surface font-label text-label-md tabular-nums">
+            <span data-design-text-token="label-md">۱۵:۳۰ تا ۱۷:۰۰</span>
+          </button>
+          <button type="button" data-slot="۱۹:۰۰ تا ۲۰:۳۰ (۹۰ دقیقه)" class="slot-suggestion px-card-gap py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-error dark:border-dark-error text-light-on-surface dark:text-dark-on-surface font-label text-label-md tabular-nums">
+            <span data-design-text-token="label-md">۱۹:۰۰ تا ۲۰:۳۰</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- دکمه نهایی ثبت -->
+      <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-card-gap rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+        <span data-design-text-token="label-md">تایید و ثبت رویداد</span>
+      </a>
+    </main>
+
+  </div>
+
+  <script>
+    const textarea = document.getElementById('nlp-textarea');
+    document.querySelectorAll('.tpl-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        textarea.value = chip.getAttribute('data-template');
+      });
+    });
+
+    const conflictBanner = document.getElementById('conflict-banner');
+    const timeChipText = document.getElementById('time-chip-text');
+    document.querySelectorAll('.slot-suggestion').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        timeChipText.textContent = btn.getAttribute('data-slot');
+        conflictBanner.hidden = true;
+      });
+    });
+  </script>
+
+
+</body></html>
+
+<!-- ۴. تقویم و مدیریت رویدادها -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تقویم و مدیریت رویدادها — تقویم هوشمند</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-work': '#2563EB',
+        'cat-study': '#7C3AED',
+        'cat-personal': '#059669',
+        'cat-health': '#EA580C',
+        'cat-urgent': '#DC2626',
+        'light-primary': '#0E6BA8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F1FF',
+        'light-on-primary-container': '#001D33',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1A1D21',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1D21',
+        'light-surface-variant': '#EEF1F5',
+        'light-on-surface-variant': '#5E6772',
+        'light-outline': '#E4E8EE',
+        'light-error': '#D9383A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#93000A',
+        'light-success': '#1F8A5B',
+        'light-on-success': '#0C0C0C',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'dark-primary': '#64B5F6',
+        'dark-on-primary': '#003354',
+        'dark-primary-container': '#004A78',
+        'dark-on-primary-container': '#CFE5FF',
+        'dark-background': '#0F1419',
+        'dark-on-background': '#F0F2F5',
+        'dark-surface': '#1A2129',
+        'dark-on-surface': '#F0F2F5',
+        'dark-surface-variant': '#252E38',
+        'dark-on-surface-variant': '#9AA5B1',
+        'dark-outline': '#2A3139',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#2D1B1B',
+        'dark-on-error-container': '#FFB4AB',
+        'dark-success': '#4CD495',
+        'dark-on-success': '#003822',
+        'dark-success-container': '#0F291E',
+        'dark-on-success-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'gutter-md': '16px',
+        'page-margin': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background dark:bg-dark-background relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- هدر صفحه -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-card-gap">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">دی ۱۴۰۵</h1>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">تقویم شمسی و مدیریت رویدادها</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../export-sheet/ExportSheet.html" aria-label="خروجی جدولی و گزارش" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]">table_chart</span>
+        </a>
+        <button id="multiselect-toggle" type="button" aria-label="انتخاب گروهی" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]">checklist</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- نوار تغییر نما (Segmented Control): روز | هفته | ماه -->
+    <section class="px-page-margin pb-card-gap flex flex-col gap-card-gap">
+      <div role="tablist" aria-label="نمای تقویم" class="grid grid-cols-3 p-gutter-xs rounded-md bg-light-surface-variant dark:bg-dark-surface-variant">
+        <button type="button" role="tab" aria-selected="false" class="py-gutter-sm rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">روز</button>
+        <button type="button" role="tab" aria-selected="false" class="py-gutter-sm rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">هفته</button>
+        <button type="button" role="tab" aria-selected="true" class="py-gutter-sm rounded-md bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-md border border-light-outline dark:border-dark-outline">ماه</button>
+      </div>
+
+      <!-- جستجو و فیلتر دسته‌بندی -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" aria-pressed="true" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" class="shrink-0 px-card-gap py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">همه</button>
+        <button type="button" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="shrink-0 inline-flex items-center gap-gutter-xs px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-cat-work" aria-hidden="true"></span>
+          <span>کاری</span>
+        </button>
+        <button type="button" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="shrink-0 inline-flex items-center gap-gutter-xs px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-cat-study" aria-hidden="true"></span>
+          <span>آموزش</span>
+        </button>
+        <button type="button" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="shrink-0 inline-flex items-center gap-gutter-xs px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-cat-personal" aria-hidden="true"></span>
+          <span>شخصی</span>
+        </button>
+        <button type="button" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" class="shrink-0 inline-flex items-center gap-gutter-xs px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-cat-health" aria-hidden="true"></span>
+          <span>ورزش</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- شبکه ۷ ستونه ماهانه شمسی (شنبه تا جمعه) -->
+    <section aria-label="نمای ماهانه تقویم" class="px-page-margin pb-gutter-md">
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-card-gap flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-7 text-center font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant pb-gutter-xs">
+          <span>ش</span>
+          <span>ی</span>
+          <span>د</span>
+          <span>س</span>
+          <span>چ</span>
+          <span>پ</span>
+          <span class="text-light-on-error-container dark:text-dark-on-error-container">ج</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-y-gutter-sm text-center tabular-nums font-label text-label-md">
+          <!-- ردیف ۱ -->
+          <span class="py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">۲۹</span>
+          <span class="py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">۳۰</span>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-surface dark:text-dark-on-surface">۱</span>
+            <span class="w-4 h-1 rounded-full bg-cat-study"></span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-surface dark:text-dark-on-surface">۲</span>
+            <span class="w-4 h-1 rounded-full bg-cat-personal"></span>
+          </div>
+          <!-- روز ۳ دی (انتخاب‌شده) -->
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+            <span>۳</span>
+            <div class="flex gap-gutter-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-on-primary dark:bg-dark-on-primary"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-light-on-primary dark:bg-dark-on-primary"></span>
+            </div>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-surface dark:text-dark-on-surface">۴</span>
+            <span class="w-4 h-1 rounded-full bg-cat-work"></span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-error-container dark:text-dark-on-error-container">۵</span>
+          </div>
+
+          <!-- ردیف ۲ -->
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-surface dark:text-dark-on-surface">۶</span>
+            <span class="w-4 h-1 rounded-full bg-cat-work"></span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-surface dark:text-dark-on-surface">۷</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-surface dark:text-dark-on-surface">۸</span>
+            <span class="w-4 h-1 rounded-full bg-cat-health"></span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-surface dark:text-dark-on-surface">۹</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-surface dark:text-dark-on-surface">۱۰</span>
+            <span class="w-4 h-1 rounded-full bg-cat-urgent"></span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-surface dark:text-dark-on-surface">۱۱</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs py-gutter-xs">
+            <span class="text-light-on-error-container dark:text-dark-on-error-container">۱۲</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- رویدادهای روز انتخاب‌شده -->
+    <main class="px-page-margin flex-1 flex flex-col gap-card-gap">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">برنامه چهارشنبه، ۳ دی</h2>
+        <span id="selected-count" hidden data-design-text-token="label-md" class="px-card-gap py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md">حذف ۱ مورد</span>
+      </div>
+
+      <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex items-center justify-between gap-card-gap">
+        <div class="flex items-center gap-card-gap min-w-0">
+          <input type="checkbox" class="multi-check hidden rounded-sm border-light-outline text-light-primary focus:ring-0" aria-label="انتخاب رویداد">
+          <span class="w-1 h-10 rounded-sm bg-cat-work shrink-0" aria-hidden="true"></span>
+          <div class="flex flex-col tabular-nums shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">۰۹:۰۰</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">۱۰:۳۰</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">جلسه هم‌اندیشی طراحی محصول</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">دفتر مرکزی، اتاق شیشه‌ای</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant text-[20px]">more_vert</span>
+      </article>
+    </main>
+
+    <!-- دکمه شناور ثبت هوشمند -->
+    <a href="../nlp-quick-add/NlpQuickAdd.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="fixed bottom-20 left-page-margin z-30 inline-flex items-center gap-gutter-sm px-gutter-md py-card-gap rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md border border-light-outline dark:border-dark-outline">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+      <span data-design-text-token="label-md">ثبت هوشمند</span>
+    </a>
+
+    <!-- نوار ناوبری پایین -->
+    <nav aria-label="ناوبری اصلی" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline z-20">
+      <div class="grid grid-cols-4 py-gutter-sm">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">today</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">خانه</span>
+        </a>
+        <a href="../calendar-view/CalendarView.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_month</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">تقویم</span>
+        </a>
+        <a href="../free-slots/FreeSlotsFinder.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">event_available</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">زمان آزاد</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">تنظیمات</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const multiBtn = document.getElementById('multiselect-toggle');
+    const checks = document.querySelectorAll('.multi-check');
+    const selectedCount = document.getElementById('selected-count');
+    if (multiBtn) {
+      multiBtn.addEventListener('click', () => {
+        checks.forEach((c) => {
+          c.classList.toggle('hidden');
+          c.checked = true;
+        });
+        selectedCount.hidden = !selectedCount.hidden;
+      });
+    }
+  </script>
+
+
+</body></html>
+
+<!-- ۵. زمان‌های آزاد -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>زمان‌های آزاد — تقویم هوشمند</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-work': '#2563EB',
+        'cat-study': '#7C3AED',
+        'cat-personal': '#059669',
+        'cat-health': '#EA580C',
+        'cat-urgent': '#DC2626',
+        'light-primary': '#0E6BA8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F1FF',
+        'light-on-primary-container': '#001D33',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1A1D21',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1D21',
+        'light-surface-variant': '#EEF1F5',
+        'light-on-surface-variant': '#5E6772',
+        'light-outline': '#E4E8EE',
+        'light-error': '#D9383A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#93000A',
+        'light-success': '#1F8A5B',
+        'light-on-success': '#0C0C0C',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'dark-primary': '#64B5F6',
+        'dark-on-primary': '#003354',
+        'dark-primary-container': '#004A78',
+        'dark-on-primary-container': '#CFE5FF',
+        'dark-background': '#0F1419',
+        'dark-on-background': '#F0F2F5',
+        'dark-surface': '#1A2129',
+        'dark-on-surface': '#F0F2F5',
+        'dark-surface-variant': '#252E38',
+        'dark-on-surface-variant': '#9AA5B1',
+        'dark-outline': '#2A3139',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#2D1B1B',
+        'dark-on-error-container': '#FFB4AB',
+        'dark-success': '#4CD495',
+        'dark-on-success': '#003822',
+        'dark-success-container': '#0F291E',
+        'dark-on-success-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'gutter-md': '16px',
+        'page-margin': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background dark:bg-dark-background relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- هدر صفحه -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-card-gap">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">زمان‌های آزاد</h1>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">یافتن هوشمند بازه‌های خالی برنامه</span>
+      </div>
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container">
+        <span class="material-symbols-outlined text-[20px]">event_available</span>
+      </span>
+    </header>
+
+    <!-- بخش فیلتر در بالا -->
+    <section aria-label="فیلترهای زمان آزاد" class="px-page-margin pb-gutter-md">
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex flex-col gap-card-gap">
+        <!-- انتخاب بازه -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">بازه زمانی</span>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" aria-pressed="false" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">امروز</button>
+            <button type="button" aria-pressed="true" class="px-card-gap py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">فردا</button>
+            <button type="button" aria-pressed="false" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">این هفته</button>
+            <button type="button" aria-pressed="false" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">بازه دلخواه</button>
+          </div>
+        </div>
+
+        <!-- حداقل مدت زمان -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">حداقل مدت زمان مورد نیاز</span>
+          <div class="flex flex-wrap gap-gutter-sm tabular-nums">
+            <button type="button" aria-pressed="false" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">۳۰ دقیقه</button>
+            <button type="button" aria-pressed="true" class="px-card-gap py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">۱ ساعت</button>
+            <button type="button" aria-pressed="false" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">۲ ساعت</button>
+            <button type="button" aria-pressed="false" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">۳ ساعت</button>
+          </div>
+        </div>
+
+        <!-- محدوده ساعات کاری مجاز -->
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline dark:border-dark-outline">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">محدوده ساعات مجاز</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface tabular-nums">۰۸:۰۰ تا ۲۲:۰۰</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- خروجی بازه‌های آزاد -->
+    <main class="px-page-margin flex-1 flex flex-col gap-card-gap">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">بازه‌های پیشنهادی</h2>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">۳ بازه یافت شد</span>
+      </div>
+
+      <!-- کارت زمان آزاد ۱ -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex items-center justify-between gap-card-gap">
+        <div class="flex items-center gap-card-gap">
+          <span class="w-1 h-11 rounded-sm bg-light-success dark:bg-dark-success shrink-0" aria-hidden="true"></span>
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">۱۰:۰۰ تا ۱۲:۳۰</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">پنج‌شنبه ۴ دی • ۲ ساعت و نیم آزاد</p>
+          </header>
+        </div>
+        <footer>
+          <a href="../nlp-quick-add/NlpQuickAdd.html" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-md">
+            <span data-design-text-token="label-md">+ رزرو</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- کارت زمان آزاد ۲ -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex items-center justify-between gap-card-gap">
+        <div class="flex items-center gap-card-gap">
+          <span class="w-1 h-11 rounded-sm bg-light-success dark:bg-dark-success shrink-0" aria-hidden="true"></span>
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">۱۴:۰۰ تا ۱۶:۳۰</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">پنج‌شنبه ۴ دی • ۲ ساعت و نیم آزاد</p>
+          </header>
+        </div>
+        <footer>
+          <a href="../nlp-quick-add/NlpQuickAdd.html" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-md">
+            <span data-design-text-token="label-md">+ رزرو</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- کارت زمان آزاد ۳ -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex items-center justify-between gap-card-gap">
+        <div class="flex items-center gap-card-gap">
+          <span class="w-1 h-11 rounded-sm bg-light-success dark:bg-dark-success shrink-0" aria-hidden="true"></span>
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">۱۹:۳۰ تا ۲۱:۳۰</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">پنج‌شنبه ۴ دی • ۲ ساعت آزاد</p>
+          </header>
+        </div>
+        <footer>
+          <a href="../nlp-quick-add/NlpQuickAdd.html" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-md">
+            <span data-design-text-token="label-md">+ رزرو</span>
+          </a>
+        </footer>
+      </article>
+    </main>
+
+    <!-- دکمه شناور ثبت هوشمند -->
+    <a href="../nlp-quick-add/NlpQuickAdd.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="fixed bottom-20 left-page-margin z-30 inline-flex items-center gap-gutter-sm px-gutter-md py-card-gap rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md border border-light-outline dark:border-dark-outline">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+      <span data-design-text-token="label-md">ثبت هوشمند</span>
+    </a>
+
+    <!-- نوار ناوبری پایین -->
+    <nav aria-label="ناوبری اصلی" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline z-20">
+      <div class="grid grid-cols-4 py-gutter-sm">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">today</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">خانه</span>
+        </a>
+        <a href="../calendar-view/CalendarView.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">تقویم</span>
+        </a>
+        <a href="../free-slots/FreeSlotsFinder.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">event_available</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">زمان آزاد</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">تنظیمات</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- ۶. خروجی جدولی و گزارش -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خروجی جدولی و گزارش — تقویم هوشمند</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-work': '#2563EB',
+        'cat-study': '#7C3AED',
+        'cat-personal': '#059669',
+        'cat-health': '#EA580C',
+        'cat-urgent': '#DC2626',
+        'light-primary': '#0E6BA8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F1FF',
+        'light-on-primary-container': '#001D33',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1A1D21',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1D21',
+        'light-surface-variant': '#EEF1F5',
+        'light-on-surface-variant': '#5E6772',
+        'light-outline': '#E4E8EE',
+        'light-error': '#D9383A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#93000A',
+        'light-success': '#1F8A5B',
+        'light-on-success': '#0C0C0C',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'dark-primary': '#64B5F6',
+        'dark-on-primary': '#003354',
+        'dark-primary-container': '#004A78',
+        'dark-on-primary-container': '#CFE5FF',
+        'dark-background': '#0F1419',
+        'dark-on-background': '#F0F2F5',
+        'dark-surface': '#1A2129',
+        'dark-on-surface': '#F0F2F5',
+        'dark-surface-variant': '#252E38',
+        'dark-on-surface-variant': '#9AA5B1',
+        'dark-outline': '#2A3139',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#2D1B1B',
+        'dark-on-error-container': '#FFB4AB',
+        'dark-success': '#4CD495',
+        'dark-on-success': '#003822',
+        'dark-success-container': '#0F291E',
+        'dark-on-success-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'gutter-md': '16px',
+        'page-margin': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface-variant dark:bg-dark-background relative justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- پیش‌زمینه محوشده صفحه تقویم -->
+    <div class="px-page-margin pt-gutter-lg pb-gutter-md opacity-40 pointer-events-none select-none flex flex-col gap-card-gap" aria-hidden="true">
+      <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">دی ۱۴۰۵</span>
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md">
+        <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">نمای ماهانه تقویم شمسی</span>
+      </div>
+    </div>
+
+    <!-- پنل خروجی جدولی و گزارش‌گیری (Export Sheet) -->
+    <main role="dialog" aria-label="خروجی جدولی و گزارش‌گیری" class="bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline rounded-t-xl px-page-margin pt-card-gap pb-gutter-lg flex flex-col gap-gutter-md z-20">
+      <div class="flex justify-center">
+        <span class="w-10 h-1 rounded-full bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[22px]" aria-hidden="true">table_chart</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">خروجی جدولی و گزارش</h1>
+        </div>
+        <a href="../calendar-view/CalendarView.html" aria-label="بستن پنل" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </a>
+      </div>
+
+      <!-- انتخاب بازه گزارش -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">بازه گزارش</span>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">امروز</button>
+          <button type="button" class="px-card-gap py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">هفته جاری</button>
+          <button type="button" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">ماه جاری</button>
+          <button type="button" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">بازه دلخواه</button>
+        </div>
+      </div>
+
+      <!-- پیش‌نمایش جدول مینیاتوری و اسکرول‌پذیر -->
+      <section aria-label="پیش‌نمایش جدول" class="border border-light-outline dark:border-dark-outline rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse">
+            <thead class="bg-light-surface-variant dark:bg-dark-surface-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+              <tr>
+                <th class="py-gutter-sm px-card-gap font-label">تاریخ</th>
+                <th class="py-gutter-sm px-card-gap font-label">ساعت</th>
+                <th class="py-gutter-sm px-card-gap font-label">عنوان</th>
+                <th class="py-gutter-sm px-card-gap font-label">دسته</th>
+                <th class="py-gutter-sm px-card-gap font-label">مکان</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline dark:divide-dark-outline font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <tr>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">۳ دی</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">۰۹:۰۰</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">هم‌اندیشی محصول</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">کاری</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">دفتر مرکزی</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">۳ دی</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">۱۲:۰۰</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">مطالعه Compose</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">آموزش</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">منزل</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">۳ دی</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">۱۷:۳۰</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">جلسه فروش</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">کاری</td>
+                <td class="py-gutter-sm px-card-gap whitespace-nowrap">ولیعصر</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ۳ دکمه اقدام واضح -->
+      <div class="flex flex-col gap-gutter-sm">
+        <button id="copy-table-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-card-gap rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+          <span id="copy-table-label" data-design-text-token="label-md">کپی متن جدولی (ایتا، بله، تلگرام، واتس‌اپ)</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-card-gap py-card-gap rounded-md bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">csv</span>
+            <span data-design-text-token="label-md">خروجی CSV / Excel</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-card-gap py-card-gap rounded-md bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-md">خروجی PDF چاپ</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copy-table-btn');
+    const copyLabel = document.getElementById('copy-table-label');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        copyLabel.textContent = 'متن جدولی کپی شد';
+      });
+    }
+  </script>
+
+
+</body></html>
+
+<!-- ۷. تنظیمات -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تنظیمات — تقویم هوشمند</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-work': '#2563EB',
+        'cat-study': '#7C3AED',
+        'cat-personal': '#059669',
+        'cat-health': '#EA580C',
+        'cat-urgent': '#DC2626',
+        'light-primary': '#0E6BA8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F1FF',
+        'light-on-primary-container': '#001D33',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1A1D21',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1D21',
+        'light-surface-variant': '#EEF1F5',
+        'light-on-surface-variant': '#5E6772',
+        'light-outline': '#E4E8EE',
+        'light-error': '#D9383A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#93000A',
+        'light-success': '#1F8A5B',
+        'light-on-success': '#0C0C0C',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'dark-primary': '#64B5F6',
+        'dark-on-primary': '#003354',
+        'dark-primary-container': '#004A78',
+        'dark-on-primary-container': '#CFE5FF',
+        'dark-background': '#0F1419',
+        'dark-on-background': '#F0F2F5',
+        'dark-surface': '#1A2129',
+        'dark-on-surface': '#F0F2F5',
+        'dark-surface-variant': '#252E38',
+        'dark-on-surface-variant': '#9AA5B1',
+        'dark-outline': '#2A3139',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#2D1B1B',
+        'dark-on-error-container': '#FFB4AB',
+        'dark-success': '#4CD495',
+        'dark-on-success': '#003822',
+        'dark-success-container': '#0F291E',
+        'dark-on-success-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'gutter-md': '16px',
+        'page-margin': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background dark:bg-dark-background relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- هدر صفحه -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-card-gap">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">تنظیمات و امکانات</h1>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">سفارشی‌سازی یادآوری، قالب‌ها و پشتیبان‌گیری</span>
+      </div>
+      <a href="../export-sheet/ExportSheet.html" aria-label="خروجی جدولی" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px]">table_chart</span>
+      </a>
+    </header>
+
+    <!-- کارت‌های تنظیمات گروه‌بندی‌شده -->
+    <main class="px-page-margin flex-1 flex flex-col gap-card-gap">
+
+      <!-- کارت ۱: یادآوری عمومی هوشمند -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex flex-col gap-card-gap">
+        <div class="flex items-center justify-between gap-card-gap">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[22px]" aria-hidden="true">notifications_active</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">یادآوری عمومی هوشمند</h2>
+          </div>
+          <input type="checkbox" checked aria-label="فعال‌سازی یادآوری عمومی" class="w-5 h-5 rounded-sm text-light-primary border-light-outline focus:ring-0">
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          تمام رویدادها به‌طور خودکار بر اساس این زمان هشدار می‌دهند.
+        </p>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">۱۰ دقیقه قبل</button>
+          <button type="button" class="px-card-gap py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">۳۰ دقیقه قبل</button>
+          <button type="button" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">۱ ساعت قبل</button>
+          <button type="button" class="px-card-gap py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">۱ روز قبل</button>
+        </div>
+      </section>
+
+      <!-- کارت ۲: قالب‌های آماده -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex items-center justify-between gap-card-gap">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[22px]" aria-hidden="true">bolt</span>
+          <div class="flex flex-col">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">قالب‌های آماده</h2>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">باشگاه، جلسه هفتگی، مطالعه</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant text-[20px]">chevron_left</span>
+      </section>
+
+      <!-- کارت ۳: ظاهر و نمایش -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex flex-col gap-card-gap">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[22px]" aria-hidden="true">palette</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">ظاهر و نمایش</h2>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-theme="light" class="theme-opt py-gutter-sm rounded-md bg-light-primary dark:bg-dark-surface-variant text-light-on-primary dark:text-dark-on-surface font-label text-label-md">روشن</button>
+          <button type="button" data-theme="dark" class="theme-opt py-gutter-sm rounded-md bg-light-surface-variant dark:bg-dark-primary text-light-on-surface dark:text-dark-on-primary font-label text-label-md">تاریک</button>
+          <button type="button" data-theme="system" class="theme-opt py-gutter-sm rounded-md bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">مطابق سیستم</button>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline dark:border-dark-outline">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">دسته‌بندی‌های رنگی</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-3 h-3 rounded-full bg-cat-work"></span>
+            <span class="w-3 h-3 rounded-full bg-cat-study"></span>
+            <span class="w-3 h-3 rounded-full bg-cat-personal"></span>
+            <span class="w-3 h-3 rounded-full bg-cat-health"></span>
+            <span class="w-3 h-3 rounded-full bg-cat-urgent"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- کارت ۴: پشتیبان‌گیری و بازیابی -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex flex-col gap-card-gap">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[22px]" aria-hidden="true">cloud_sync</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">پشتیبان‌گیری و بازیابی</h2>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">آخرین بکاپ: ۱ دی</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-card-gap py-card-gap rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md">ذخیره فایل پشتیبان</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-card-gap py-card-gap rounded-md bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+            <span data-design-text-token="label-md">بازیابی از فایل</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- دکمه شناور ثبت هوشمند -->
+    <a href="../nlp-quick-add/NlpQuickAdd.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="fixed bottom-20 left-page-margin z-30 inline-flex items-center gap-gutter-sm px-gutter-md py-card-gap rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md border border-light-outline dark:border-dark-outline">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+      <span data-design-text-token="label-md">ثبت هوشمند</span>
+    </a>
+
+    <!-- نوار ناوبری پایین -->
+    <nav aria-label="ناوبری اصلی" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline z-20">
+      <div class="grid grid-cols-4 py-gutter-sm">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">today</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">خانه</span>
+        </a>
+        <a href="../calendar-view/CalendarView.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">تقویم</span>
+        </a>
+        <a href="../free-slots/FreeSlotsFinder.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">event_available</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">زمان آزاد</span>
+        </a>
+        <a href="../settings/Settings.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">settings</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">تنظیمات</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.theme-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-theme');
+        if (mode === 'dark') document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+      });
+    });
+  </script>
+
+
+</body></html>
+
+<!-- ۱. خانه و امروز -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خانه و امروز — تقویم هوشمند</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-work': '#2563EB',
+        'cat-study': '#7C3AED',
+        'cat-personal': '#059669',
+        'cat-health': '#EA580C',
+        'cat-urgent': '#DC2626',
+        'light-primary': '#0E6BA8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8F1FF',
+        'light-on-primary-container': '#001D33',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#1A1D21',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1A1D21',
+        'light-surface-variant': '#EEF1F5',
+        'light-on-surface-variant': '#5E6772',
+        'light-outline': '#E4E8EE',
+        'light-error': '#D9383A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#93000A',
+        'light-success': '#1F8A5B',
+        'light-on-success': '#0C0C0C',
+        'light-success-container': '#ECFDF5',
+        'light-on-success-container': '#065F46',
+        'dark-primary': '#64B5F6',
+        'dark-on-primary': '#003354',
+        'dark-primary-container': '#004A78',
+        'dark-on-primary-container': '#CFE5FF',
+        'dark-background': '#0F1419',
+        'dark-on-background': '#F0F2F5',
+        'dark-surface': '#1A2129',
+        'dark-on-surface': '#F0F2F5',
+        'dark-surface-variant': '#252E38',
+        'dark-on-surface-variant': '#9AA5B1',
+        'dark-outline': '#2A3139',
+        'dark-error': '#FF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#2D1B1B',
+        'dark-on-error-container': '#FFB4AB',
+        'dark-success': '#4CD495',
+        'dark-on-success': '#003822',
+        'dark-success-container': '#0F291E',
+        'dark-on-success-container': '#A7F3D0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'gutter-md': '16px',
+        'page-margin': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-feature-settings: "ss01"; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background dark:bg-dark-background relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- هدر صفحه -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-card-gap">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface">چهارشنبه، ۳ دی</h1>
+          <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md tabular-nums">۳ رویداد</span>
+        </div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">امروز • ۱۴۰۵</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="تغییر حالت روشن و تاریک" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+        <a href="../calendar-view/CalendarView.html" aria-label="جستجو در رویدادها" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- نوار هفتگی افقی (Week Strip) -->
+    <section aria-label="نوار تقویم هفتگی" class="px-page-margin pb-gutter-md">
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-card-gap grid grid-cols-7 gap-gutter-xs text-center">
+        <button type="button" class="week-day flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md">ش</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-light-on-surface dark:text-dark-on-surface">۲۹</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-cat-work"></span>
+        </button>
+        <button type="button" class="week-day flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md">ی</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-light-on-surface dark:text-dark-on-surface">۳۰</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        </button>
+        <button type="button" class="week-day flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md">د</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-light-on-surface dark:text-dark-on-surface">۱</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-cat-study"></span>
+        </button>
+        <button type="button" class="week-day flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md">س</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-light-on-surface dark:text-dark-on-surface">۲</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-cat-personal"></span>
+        </button>
+        <!-- روز فعال -->
+        <button type="button" aria-current="date" class="week-day flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+          <span data-design-text-token="label-md" class="font-label text-label-md">چ</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">۳</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-light-on-primary dark:bg-dark-on-primary"></span>
+        </button>
+        <button type="button" class="week-day flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md">پ</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-light-on-surface dark:text-dark-on-surface">۴</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-cat-health"></span>
+        </button>
+        <button type="button" class="week-day flex flex-col items-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-error-container dark:text-dark-on-error-container">
+          <span data-design-text-token="label-md" class="font-label text-label-md">ج</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">۵</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- کادر ثبت سریع (Quick NLP Bar) -->
+    <section aria-label="ثبت سریع هوشمند" class="px-page-margin pb-gutter-md">
+      <form id="quick-nlp-form" class="flex items-center gap-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-md p-gutter-xs pr-card-gap">
+        <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+        <input id="quick-nlp-input" type="text" placeholder="مثلاً: فردا ساعت ۵ جلسه با..." class="w-full bg-transparent border-0 text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:ring-0 py-gutter-sm">
+        <button type="button" aria-label="ورود صوتی" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-[20px]">mic</span>
+        </button>
+        <a href="../nlp-quick-add/NlpQuickAdd.html" aria-label="تحلیل و ثبت سریع" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shrink-0">
+          <span class="material-symbols-outlined text-[18px]">send</span>
+        </a>
+      </form>
+    </section>
+
+    <!-- فهرست رویدادهای امروز (Timeline Cards) -->
+    <main class="px-page-margin flex-1 flex flex-col gap-card-gap">
+
+      <!-- کارت رویداد ۱ -->
+      <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex items-center justify-between gap-card-gap">
+        <div class="flex items-center gap-card-gap min-w-0">
+          <span class="w-1 h-12 rounded-sm bg-cat-work shrink-0" aria-hidden="true"></span>
+          <div class="flex flex-col items-end shrink-0 tabular-nums">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">۰۹:۰۰</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">۱۰:۳۰</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">جلسه هم‌اندیشی طراحی محصول</h2>
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary shrink-0" title="یادآوری فعال">notifications_active</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">دفتر مرکزی، اتاق شیشه‌ای</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" aria-label="گزینه‌های رویداد" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-[20px]">more_vert</span>
+        </button>
+      </article>
+
+      <!-- فاصله زمانی آزاد بین دو رویداد (> ۳۰ دقیقه) -->
+      <a href="../nlp-quick-add/NlpQuickAdd.html" class="flex items-center gap-card-gap py-gutter-xs group">
+        <span class="flex-1 h-px bg-light-outline dark:bg-dark-outline"></span>
+        <span data-design-text-token="label-md" class="px-card-gap py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-md inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add_circle</span>
+          <span>۱ ساعت و نیم آزاد (۱۰:۳۰ تا ۱۲:۰۰)</span>
+        </span>
+        <span class="flex-1 h-px bg-light-outline dark:bg-dark-outline"></span>
+      </a>
+
+      <!-- کارت رویداد ۲ -->
+      <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex items-center justify-between gap-card-gap">
+        <div class="flex items-center gap-card-gap min-w-0">
+          <span class="w-1 h-12 rounded-sm bg-cat-study shrink-0" aria-hidden="true"></span>
+          <div class="flex flex-col items-end shrink-0 tabular-nums">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">۱۲:۰۰</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">۱۳:۱۵</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">مطالعه معماری Compose Material 3</h2>
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary shrink-0" title="یادآوری فعال">notifications_active</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">کتابخانه منزل</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" aria-label="گزینه‌های رویداد" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-[20px]">more_vert</span>
+        </button>
+      </article>
+
+      <!-- فاصله زمانی آزاد -->
+      <a href="../nlp-quick-add/NlpQuickAdd.html" class="flex items-center gap-card-gap py-gutter-xs group">
+        <span class="flex-1 h-px bg-light-outline dark:bg-dark-outline"></span>
+        <span data-design-text-token="label-md" class="px-card-gap py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-md inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add_circle</span>
+          <span>۴ ساعت و ۱۵ دقیقه آزاد</span>
+        </span>
+        <span class="flex-1 h-px bg-light-outline dark:bg-dark-outline"></span>
+      </a>
+
+      <!-- کارت رویداد ۳ -->
+      <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-md flex items-center justify-between gap-card-gap">
+        <div class="flex items-center gap-card-gap min-w-0">
+          <span class="w-1 h-12 rounded-sm bg-cat-health shrink-0" aria-hidden="true"></span>
+          <div class="flex flex-col items-end shrink-0 tabular-nums">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">۱۷:۳۰</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">۱۹:۰۰</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">جلسه فروش و بررسی قرارداد</h2>
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary shrink-0" title="یادآوری فعال">notifications_active</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md truncate">دفتر خیابان ولیعصر</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" aria-label="گزینه‌های رویداد" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-[20px]">more_vert</span>
+        </button>
+      </article>
+
+    </main>
+
+    <!-- دکمه شناور ثبت هوشمند در گوشه پایین-چپ (مکان طبیعی انگشت شست در RTL) -->
+    <a href="../nlp-quick-add/NlpQuickAdd.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="fixed bottom-20 left-page-margin z-30 inline-flex items-center gap-gutter-sm px-gutter-md py-card-gap rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md border border-light-outline dark:border-dark-outline">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+      <span data-design-text-token="label-md">ثبت هوشمند</span>
+    </a>
+
+    <!-- نوار ناوبری پایین (Bottom Navigation Bar) -->
+    <nav aria-label="ناوبری اصلی" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline z-20">
+      <div class="grid grid-cols-4 py-gutter-sm">
+        <a href="../home-dashboard/HomeDashboard.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">today</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">خانه</span>
+        </a>
+        <a href="../calendar-view/CalendarView.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">تقویم</span>
+        </a>
+        <a href="../free-slots/FreeSlotsFinder.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">event_available</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">زمان آزاد</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">تنظیمات</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        const icon = themeToggle.querySelector('.material-symbols-outlined');
+        icon.textContent = document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+      });
+    }
+  </script>
+
+
+</body></html>

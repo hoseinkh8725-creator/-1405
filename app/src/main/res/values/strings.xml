@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">تقویم هوشمند</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_calendar">تقویم</string>
+    <string name="nav_free_slots">زمان آزاد</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="fab_quick_add">ثبت هوشمند</string>
+    <string name="quick_nlp_placeholder">مثلاً: فردا ساعت ۵ جلسه با...</string>
+    <string name="reminder_channel_name">یادآوری رویدادها</string>
+    <string name="reminder_channel_description">اعلان‌های هوشمند پیش از شروع رویدادهای برنامه‌ریزی‌شده</string>
+</resources>

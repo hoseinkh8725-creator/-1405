@@ -1,0 +1,6 @@
+{
+  "name": "تقویم هوشمند",
+  "description": "اپلیکیشن اندرویدی برنامه‌ریزی و مدیریت زمان هوشمند و آفلاین با تقویم شمسی، ثبت با زبان طبیعی فارسی، تشخیص تداخل، یافتن زمان آزاد، یادآوری عمومی، پشتیبان‌گیری و خروجی جدولی CSV/PDF",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
